@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: prowider-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: prowider
+      POSTGRES_PASSWORD: prowider_dev
+      POSTGRES_DB: prowider
+    ports:
+      - "5432:5432"
+    volumes:
+      - prowider_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prowider -d prowider"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  prowider_pgdata:

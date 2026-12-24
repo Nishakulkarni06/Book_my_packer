@@ -1,0 +1,30 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 antialiased;
+  }
+}
+
+@keyframes flashHighlight {
+  0% {
+    box-shadow: 0 0 0 0 rgba(31, 71, 230, 0.35);
+    border-color: rgb(31, 71, 230);
+    background-color: rgb(238, 244, 255);
+  }
+  100% {
+    box-shadow: 0 0 0 10px rgba(31, 71, 230, 0);
+    border-color: rgb(226, 232, 240);
+    background-color: rgb(255, 255, 255);
+  }
+}
+
+.animate-lead-flash {
+  animation: flashHighlight 1.6s ease-out;
+}
